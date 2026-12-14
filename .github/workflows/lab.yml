@@ -27,8 +27,14 @@ jobs:
           kubectl create ns devops16
           kubectl -n devops16 apply --dry-run=server -f k8s/
           kubectl apply -f argocd/application.yml
+      - name: Capture first release
+        run: bash lab.sh before
+      - uses: actions/upload-artifact@v4
+        with:
+          name: initial
+          path: proof/
       - name: Observe release
-        run: bash lab.sh
+        run: bash lab.sh after
       - if: always()
         run: |
           kubectl get pods -A
