@@ -1,0 +1,32 @@
+name: Archive exam results
+on:
+  push:
+    branches: [lab-evidence]
+    paths: ['.github/workflows/evidence.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for final results
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in {1..50}; do
+            if [[ $(gh run view 49392589897 --json status -q .status) == completed ]]; then break; fi
+            sleep 10
+          done
+          gh run download 49392589897 -n proof -D proof
+          cd proof
+          git add nodes.txt dashboard.json
+          for f in argo-{before,after}.png grafana-{before,after}.png {sha,metrics,gitops}-{before,after}.txt self-heal.txt; do
+            if test -s "$f"; then git add "$f"; fi
+          done
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Save dashboard, screenshots and rollout checks from run 49392589897'
+          git push origin HEAD:lab-evidence
