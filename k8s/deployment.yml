@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: demo-web
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: demo-web}
+  template:
+    metadata:
+      labels: {app: demo-web}
+    spec:
+      containers:
+        - name: web
+          image: nginx:1.28-alpine
+          imagePullPolicy: IfNotPresent
+          command: ["/bin/sh", "-ec"]
+          args:
+            - |
+              printf 'version=%s\n' "$APP_VERSION" > /usr/share/nginx/html/index.html
+              exec nginx -g 'daemon off;'
+          env:
+            - name: APP_VERSION
+              value: "1.0.0"
+          ports:
+            - {name: http, containerPort: 80}
+          readinessProbe:
+            httpGet: {path: /, port: http}
+          livenessProbe:
+            httpGet: {path: /, port: http}
+          resources:
+            requests: {cpu: 25m, memory: 16Mi}
+            limits: {cpu: 200m, memory: 64Mi}
