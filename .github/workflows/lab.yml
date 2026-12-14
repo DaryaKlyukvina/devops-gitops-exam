@@ -1,0 +1,41 @@
+name: GitOps lab
+on:
+  push:
+    branches: [lab-runner]
+permissions:
+  contents: read
+jobs:
+  exam:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Start Kubernetes
+        run: |
+          mkdir proof
+          python -m pip install -q selenium
+          curl -fsSL --retry 3 https://github.com/k3d-io/k3d/releases/download/v5.8.3/k3d-linux-amd64 -o k3d
+          chmod +x k3d
+          ./k3d cluster create devops15 --image rancher/k3s:v1.32.5-k3s1 --api-port 127.0.0.1:16443 --k3s-arg '--disable=traefik@server:0'
+          kubectl get nodes | tee proof/nodes.txt
+          kubectl create ns argocd
+          kubectl apply --server-side -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/v3.0.7/manifests/install.yaml
+          kubectl -n argocd patch cm argocd-cm --type merge -p '{"data":{"timeout.reconciliation":"30s","timeout.reconciliation.jitter":"0s"}}'
+          kubectl apply -f DEV_16_monitoring.yml
+          kubectl create ns devops16
+          kubectl -n devops16 apply --dry-run=server -f k8s/
+          kubectl apply -f argocd/application.yml
+      - name: Observe release
+        run: bash lab.sh
+      - if: always()
+        run: |
+          kubectl get pods -A
+          kubectl -n argocd get app exam-web -o yaml
+          kubectl get events -A | tail -50
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: proof
+          path: proof/
