@@ -1,0 +1,10 @@
+up{job="kubelet"}: ['1']
+CPU · % одного ядра
+sum by (pod) (rate(container_cpu_usage_seconds_total{job="kubelet",namespace="devops16",container="web"}[1m])) * 100
+demo-web-5f86958fc4-bq6gc: 0.004898262106500093
+demo-web-5f86958fc4-rlswn: 0.0034531955922226243
+RAM · МиБ
+sum by (pod) (container_memory_working_set_bytes{job="kubelet",namespace="devops16",container="web"}) / (1024^2)
+demo-web-9db49b597-nmspt: 4.5703125
+demo-web-5f86958fc4-bq6gc: 4.81640625
+demo-web-5f86958fc4-rlswn: 5.0859375

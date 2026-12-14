@@ -1,0 +1,14 @@
+Git SHA: d9cc03661c5d981ee325177a0011492a99defa23
+Argo CD: Synced Healthy d9cc03661c5d981ee325177a0011492a99defa23
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/demo-web   1/1     1            1           7s
+
+NAME                                 DESIRED   CURRENT   READY   AGE
+replicaset.apps/demo-web-9db49b597   1         1         1       7s
+
+NAME                           READY   STATUS    RESTARTS   AGE
+pod/demo-web-9db49b597-nmspt   1/1     Running   0          7s
+
+NAME               TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)   AGE
+service/demo-web   ClusterIP   10.43.24.201   <none>        80/TCP    7s
+version=1.0.0

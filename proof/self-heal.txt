@@ -1,0 +1,15 @@
+Git SHA до эксперимента: 51bbf4aa41884c2bed40f432489f3f350f4a46cc
+NAME       DESIRED   READY
+demo-web   2         2
+deployment.apps/demo-web scaled
+21:12:21 demo-web   1     1
+21:12:24 demo-web   2     2
+Итог Argo CD: Synced Healthy 51bbf4aa41884c2bed40f432489f3f350f4a46cc
+LAST SEEN   TYPE     REASON              OBJECT                MESSAGE
+5m23s       Normal   ScalingReplicaSet   deployment/demo-web   Scaled up replica set demo-web-9db49b597 from 0 to 1
+2m23s       Normal   ScalingReplicaSet   deployment/demo-web   Scaled up replica set demo-web-9db49b597 from 1 to 2
+2m23s       Normal   ScalingReplicaSet   deployment/demo-web   Scaled up replica set demo-web-5f86958fc4 from 0 to 1
+2m22s       Normal   ScalingReplicaSet   deployment/demo-web   Scaled down replica set demo-web-9db49b597 from 2 to 1
+2m11s       Normal   ScalingReplicaSet   deployment/demo-web   Scaled down replica set demo-web-9db49b597 from 1 to 0
+15s         Normal   ScalingReplicaSet   deployment/demo-web   Scaled up replica set demo-web-5f86958fc4 from 1 to 2
+15s         Normal   ScalingReplicaSet   deployment/demo-web   Scaled down replica set demo-web-5f86958fc4 from 2 to 1
